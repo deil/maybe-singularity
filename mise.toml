@@ -4,6 +4,6 @@ java = "temurin-25"
 [tasks.build]
 run = "./gradlew installDist"
 
-[tasks.run]
+[tasks.singularity]
 depends = ["build"]
 run = "exec ./build/install/maybe-singularity/bin/maybe-singularity"

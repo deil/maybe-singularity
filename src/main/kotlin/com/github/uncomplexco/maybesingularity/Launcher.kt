@@ -12,7 +12,7 @@ import kotlin.io.path.name
 import kotlin.system.exitProcess
 import tools.jackson.databind.json.JsonMapper
 
-private const val WORKER_MAIN = "com.github.uncomplexco.maybesingularity.SpringAiCliKt"
+private const val WORKER_MAIN = "com.github.uncomplexco.maybesingularity.MainKt"
 internal const val RELOAD_EXIT = 75
 
 fun main() {

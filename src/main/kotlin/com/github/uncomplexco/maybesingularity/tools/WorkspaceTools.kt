@@ -203,9 +203,12 @@ internal class WorkspaceTools(private val workspace: Path) {
         description =
             "Rebuild and restart maybe-singularity, the CLI you are running in right now, so patched code " +
                 "takes effect in this same session mid-conversation. Call it after editing the " +
-                "maybe-singularity Kotlin source. No separate restart is needed and the user does not have " +
-                "to restart anything. The result reports build success or failure, and the session " +
-                "continues afterward."
+                "maybe-singularity Kotlin source. The result reports build success or failure, and the " +
+                "session continues afterward. Caveat: reload restarts only the worker, not the launcher. " +
+                "Changes to Launcher.kt (or launcher-side constants such as WORKER_MAIN) take effect only " +
+                "after the user exits the CLI (Ctrl+D) and starts maybe-singularity again. Before reloading " +
+                "after a Launcher.kt change, tell the user that a restart is required; do not use reload " +
+                "as a verification step."
     )
     fun reload(): String =
         error("Reload requires a tool-call ID and is dispatched by the chat loop")
